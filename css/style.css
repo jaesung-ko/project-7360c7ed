@@ -1,0 +1,270 @@
+/* style.css — 어두운 테마, 모바일 우선 반응형(T16: 360px에서 가로 스크롤 없음) */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #0b0d13;
+  --panel: #171a24;
+  --line: #2a2f3d;
+  --text: #e8ebf2;
+  --muted: #8f97ab;
+  --accent: #4f8cff;
+  --danger: #ff4d4f;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, 'Segoe UI', 'Noto Sans KR', sans-serif;
+  overflow-x: hidden;
+}
+
+.top {
+  padding: 12px 16px 4px;
+  text-align: center;
+}
+.top h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+.top p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* 기본(모바일): 설정 → 화면 → 순위 세로 배치 */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  min-width: 0;
+}
+
+label {
+  display: block;
+  margin: 8px 0 4px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+textarea,
+input,
+select {
+  width: 100%;
+  background: #0f121a;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px;
+  font: inherit;
+  font-size: 16px; /* iOS 입력 시 자동 확대 방지 */
+}
+textarea {
+  resize: vertical;
+}
+
+.hint {
+  margin: 4px 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: normal;
+}
+
+/* 맵 설명: 좁은 화면에서도 줄바꿈되어 넘치지 않게 */
+.map-desc {
+  min-height: 1.2em;
+  overflow-wrap: anywhere;
+}
+
+.count {
+  margin: 4px 0;
+  font-size: 0.85rem;
+}
+.count[data-ok='1'] {
+  color: #7ee2a8;
+}
+.count[data-ok='0'] {
+  color: #ffb37a;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+.buttons .primary {
+  grid-column: 1 / -1;
+}
+.buttons button:not(.primary) {
+  font-size: 0.85rem;
+  white-space: nowrap;
+  padding: 0 4px;
+}
+
+button {
+  min-height: 44px; /* 터치 대상 최소 크기 */
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #222738;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+button.small {
+  min-height: 36px;
+  width: 100%;
+  margin-top: 8px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.message {
+  min-height: 1.2em;
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+}
+.message[data-type='error'] {
+  color: var(--danger);
+}
+
+.stage {
+  min-width: 0;
+}
+.status {
+  margin: 0 0 6px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.canvas-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+}
+#board {
+  display: block;
+  width: 100%;
+  height: min(72vh, 760px);
+  min-height: 360px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #12141c;
+  touch-action: pan-y; /* 화면 위에서 세로 스크롤 허용 */
+}
+
+.loser-banner {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  transform: translate(-50%, -50%);
+  max-width: 90%;
+  padding: 14px 22px;
+  border-radius: 14px;
+  background: rgba(20, 0, 0, 0.88);
+  border: 2px solid var(--danger);
+  text-align: center;
+  box-shadow: 0 0 30px rgba(255, 77, 79, 0.5);
+  animation: pop 0.35s ease-out;
+}
+.loser-banner span {
+  display: block;
+  color: #ffa39e;
+  font-size: 0.9rem;
+}
+.loser-banner strong {
+  display: block;
+  font-size: 1.8rem;
+  color: #fff;
+  word-break: keep-all; /* 한글 이름이 글자 중간에서 끊기지 않게 */
+  overflow-wrap: anywhere; /* 아주 긴 이름만 줄바꿈 */
+}
+@keyframes pop {
+  from {
+    transform: translate(-50%, -50%) scale(0.6);
+    opacity: 0;
+  }
+}
+
+.seed-info {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin: 6px 0 0;
+  word-break: break-all;
+}
+
+.results h2 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+.rank-list {
+  margin: 0;
+  padding-left: 2.2em;
+  max-height: 50vh;
+  overflow-y: auto;
+  font-size: 0.9rem;
+}
+.rank-list li {
+  padding: 3px 0;
+}
+.rank-list .dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+.rank-list .name {
+  word-break: break-all;
+}
+.rank-list .note {
+  margin-left: 6px;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.rank-list li.loser {
+  color: var(--danger);
+  font-weight: 700;
+}
+.rank-list li.loser::after {
+  content: ' ← 패자';
+}
+
+/* 태블릿 이상: 설정 | 화면 | 순위 3열 */
+@media (min-width: 900px) {
+  .layout {
+    grid-template-columns: 280px minmax(0, 1fr) 240px;
+    align-items: start;
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "loser-pinball",
+  "version": "1.0.0",
+  "private": true,
+  "description": "친구 내기용 꼴찌 핀볼 게임 (정적 사이트)",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/run.mjs && node tests/maps.mjs && node tests/newmaps.mjs && node tests/ui-flow.mjs",
+    "stress": "node tests/stress.mjs 300",
+    "bench": "node tests/bench.mjs"
+  }
+}
